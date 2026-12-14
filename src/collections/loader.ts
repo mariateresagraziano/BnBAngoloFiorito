@@ -3,6 +3,7 @@
 import { AboutQuery } from '@graphql/query/about';
 import { HoursQuery } from '@graphql/query/hours';
 import { LegalQuery } from '@graphql/query/legal';
+import { RoomsPageQuery, RoomsQuery } from '@graphql/query/rooms';
 import { defaultLang, langs } from '@i18n/config';
 import { datoQuery } from '@lib/datocms';
 
@@ -35,4 +36,18 @@ export const legalLoader = async () => {
     }),
   );
   return entries.flat();
+};
+
+export const roomsPageLoader = async () => {
+  const { roomPage } = await datoQuery(RoomsPageQuery);
+  return singleton('Camere: introduzione', roomPage);
+};
+
+/** Un elemento per camera; l'id ("africa", "oxford") è quello usato in src/data/rooms.ts */
+export const roomsLoader = async () => {
+  const { allRooms } = await datoQuery(RoomsQuery);
+  return allRooms.map(({ name, ...room }) => {
+    if (!name) throw new Error('DatoCMS: una camera non ha il nome');
+    return { ...room, id: name.toLowerCase() };
+  });
 };

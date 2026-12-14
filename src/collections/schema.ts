@@ -37,6 +37,17 @@ export const aboutSchema = z.object({
   venuePhotos: photos,
 });
 
+export const roomsPageSchema = z.object({
+  intro: localizedText,
+});
+
+export const roomSchema = z.object({
+  description: localizedText,
+  guests: localizedText,
+  beds: localizedText,
+  photos,
+});
+
 export const hoursSchema = z.object({
   checkInFrom: time,
   checkInTo: time,

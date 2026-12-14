@@ -17,6 +17,7 @@ export const en: Dictionary = {
   'cta.book': 'Book now',
   'section.rooms': 'Our Rooms',
   'section.amenities': 'Amenities',
+  'room.capacity': 'Capacity: {guests}',
   'room.services': 'Services',
   'cta.discover': 'Discover the room',
   'hours.checkIn': 'Check in from {from} to {to}',

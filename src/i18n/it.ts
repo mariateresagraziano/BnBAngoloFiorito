@@ -17,6 +17,7 @@ export const it = {
   'cta.book': 'Prenota',
   'section.rooms': 'Le Nostre Camere',
   'section.amenities': 'Servizi',
+  'room.capacity': 'Capienza: {guests}',
   'room.services': 'Servizi',
   'cta.discover': 'Scopri la camera',
   'hours.checkIn': 'Check-in dalle {from} alle {to}',
