@@ -1,6 +1,7 @@
 // Camere. Candidate a diventare il modello "room" su DatoCMS.
 import type { ImageMetadata } from 'astro';
-import type { Lang } from '../i18n/ui';
+import { langs, useTranslations, type Lang, type UiKey } from '../i18n/ui';
+import { formatTime, hours } from './hours';
 import { imagesByPrefix } from './images';
 import africa from '../assets/images/home/stanza_africa.jpg';
 import oxford from '../assets/images/home/stanza_oxford.jpg';
@@ -30,18 +31,33 @@ const bathroom: IconItem = {
   icon: 'fa6-solid:bath',
   text: { it: 'Bagno in camera: tutti i comfort inclusi', en: 'Private bathroom: all comfort included' },
 };
+/** Frase del dizionario con gli orari di DatoCMS, in tutte le lingue */
+const withHours = (key: UiKey, times: Record<string, string>) =>
+  Object.fromEntries(
+    langs.map((lang) => [
+      lang,
+      useTranslations(lang)(
+        key,
+        Object.fromEntries(Object.entries(times).map(([name, time]) => [name, formatTime(time, lang)])),
+      ),
+    ]),
+  ) as Localized;
+
+const checkInTimes = { from: hours.checkInFrom, to: hours.checkInTo };
+const breakfastTimes = { from: hours.breakfastFrom, to: hours.breakfastTo };
+
 const checkIn: IconItem = {
   icon: 'fa6-solid:door-open',
-  text: { it: 'Check-in: dalle 15.00 alle 21.00', en: 'Check-in: from 3.00 p.m. to 9.00 p.m.' },
+  text: withHours('hours.checkInShort', checkInTimes),
 };
 
 const schedule: IconItem[] = [
-  { icon: 'fa6-solid:door-open', text: { it: 'Check-in dalle 15.00 alle 21.00', en: 'Check in from 3.00 p.m. to 9.00 p.m.' } },
-  { icon: 'fa6-solid:door-closed', text: { it: 'Check-out entro le 11.00', en: 'Check out until 11.00 a.m.' } },
+  { icon: 'fa6-solid:door-open', text: withHours('hours.checkIn', checkInTimes) },
+  { icon: 'fa6-solid:door-closed', text: withHours('hours.checkOut', { time: hours.checkOutBy }) },
 ];
 
 const services: IconItem[] = [
-  { icon: 'fa6-solid:mug-saucer', text: { it: 'Colazione dalle 7.00 alle 10.00', en: 'Breakfast from 7.00 a.m. to 10.00 a.m.' } },
+  { icon: 'fa6-solid:mug-saucer', text: withHours('hours.breakfast', breakfastTimes) },
   { icon: 'fa6-solid:bath', text: { it: 'Bagno in camera con tutti i comfort', en: 'Ensuite bathroom with all comforts' } },
   { icon: 'fa6-solid:soap', text: { it: 'Pulizia a giorni alterni o su richiesta', en: 'Cleaning every other day or on request' } },
   { icon: 'fa6-solid:wifi', text: { it: 'Wi-Fi', en: 'Wi-Fi' } },

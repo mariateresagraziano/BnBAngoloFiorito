@@ -38,6 +38,10 @@ Free plan (300 records, 200 MB of files), one developer plus one non-technical e
 6. DatoCMS is read at build time only; missing required content must fail the build.
 7. Resize photos to 2400 px on the long side before uploading. Cover images stay in `src/assets` for now.
 
+8. Work on the primary environment only (`main`), no sandbox environments.
+
+Code: `datoQuery` in `src/lib/datocms.ts` runs the GraphQL queries (any error stops the build); each `src/data/*.ts` file queries its own content and exports it to the components. Models and first contents are created by one-off scripts in `scripts/datocms/` (API keys must be singular). In dev, restart the server to see changes made on DatoCMS.
+
 Tokens go in `.env` (git-ignored): `DATOCMS_API_TOKEN` (read-only, used by the build) and `DATOCMS_CMA_TOKEN` (full access, only for import scripts, never in the build or client code).
 
 ## Hosting and forms
