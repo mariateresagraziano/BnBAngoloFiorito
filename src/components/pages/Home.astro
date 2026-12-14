@@ -13,7 +13,7 @@ import introLocation from '../../assets/images/home/intro_location.jpg';
 import { localizePath, useTranslations, type Lang } from '../../i18n/ui';
 import { seo, siteName } from '../../data/seo';
 import { site } from '../../data/site';
-import { roomRates } from '../../data/rates';
+import { pricesOf, roomRates } from '../../data/rates';
 
 interface Props {
   lang: Lang;
@@ -54,7 +54,7 @@ const slides = [
 }));
 
 // Dati strutturati per Google (schema.org): struttura ricettiva con contatti e fascia di prezzo
-const prices = roomRates.flatMap((r) => r.rows.flatMap((row) => row.prices));
+const prices = roomRates.flatMap((rates) => pricesOf(rates.columns));
 const [street, city] = site.address.split(',').map((part) => part.trim());
 const structuredData = {
   '@context': 'https://schema.org',

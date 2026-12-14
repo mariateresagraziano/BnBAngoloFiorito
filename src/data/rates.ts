@@ -1,72 +1,51 @@
-// Listino prezzi. Candidato a diventare il modello "rates" su DatoCMS.
-import type { Lang } from '../i18n/ui';
+// Listino: prezzi, periodi e soggiorno minimo da DatoCMS; le colonne (ospiti per camera) restano qui.
+import { getCollection, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/config';
 
 type Localized = Record<Lang, string>;
+type RatePeriod = CollectionEntry<'ratePeriods'>['data'];
 
-export const ratesUpdated: Localized = { it: 'Ottobre 2025', en: 'October 2025' };
-
-const periods = {
-  offSeason: { it: 'Bassa stagione', en: 'Off-season' },
-  easterOctober: { it: 'Pasqua - Ottobre', en: 'Easter - October' },
-  mayDay: { it: 'Primo Maggio', en: 'Labor day' },
-  june2: { it: '2 Giugno', en: '2nd of June' },
-  july: { it: 'Luglio', en: 'July' },
-  august: { it: 'Agosto', en: 'August' },
-} satisfies Record<string, Localized>;
-
-export const minimumStay: { period: Localized; nights: number }[] = [
-  { period: periods.offSeason, nights: 2 },
-  { period: { it: 'Nel mese di Giugno', en: 'In the month of June' }, nights: 3 },
-  { period: { it: 'Nei mesi di Luglio e Agosto', en: 'In the months of July and August' }, nights: 5 },
-];
-
-export interface RoomRates {
-  /** slug della camera in rooms.ts */
-  room: string;
-  columns: { guests: number; label: Localized; note?: Localized }[];
-  /** un prezzo a notte (€) per ogni colonna */
-  rows: { period: Localized; prices: number[] }[];
+interface RateColumn {
+  /** Campo del prezzo in DatoCMS */
+  price: 'oxfordOne' | 'oxfordTwo' | 'africaTwo' | 'africaThree';
+  guests: number;
+  label: Localized;
+  note?: Localized;
 }
 
-export const roomRates: RoomRates[] = [
+/** Nell'ordine scelto dall'editor. Una tabella vuota ferma la build. */
+async function sorted<C extends 'ratePeriods' | 'minimumStays'>(collection: C) {
+  const entries = (await getCollection(collection)) as CollectionEntry<C>[];
+  if (!entries.length) throw new Error(`DatoCMS: nessun elemento in "${collection}"`);
+  return entries.map((entry) => entry.data as CollectionEntry<C>['data']).sort((a, b) => a.position - b.position);
+}
+
+export const ratePeriods = await sorted('ratePeriods');
+export const minimumStays = await sorted('minimumStays');
+
+/** Colonne dei prezzi per camera; `room` è lo slug in rooms.ts */
+export const roomRates: { room: string; columns: RateColumn[] }[] = [
   {
     room: 'oxford',
     columns: [
-      { guests: 1, label: { it: '1 ospite', en: '1 guest' } },
-      { guests: 2, label: { it: '2 ospiti', en: '2 guests' } },
-    ],
-    rows: [
-      { period: periods.offSeason, prices: [60, 65] },
-      { period: periods.easterOctober, prices: [65, 70] },
-      { period: periods.mayDay, prices: [65, 70] },
-      { period: periods.june2, prices: [65, 70] },
-      { period: periods.july, prices: [65, 70] },
-      { period: periods.august, prices: [70, 75] },
+      { price: 'oxfordOne', guests: 1, label: { it: '1 ospite', en: '1 guest' } },
+      { price: 'oxfordTwo', guests: 2, label: { it: '2 ospiti', en: '2 guests' } },
     ],
   },
   {
     room: 'africa',
     columns: [
-      { guests: 2, label: { it: '2 ospiti', en: '2 guests' } },
+      { price: 'africaTwo', guests: 2, label: { it: '2 ospiti', en: '2 guests' } },
       {
+        price: 'africaThree',
         guests: 3,
         label: { it: '3 ospiti', en: '3 guests' },
         note: { it: 'oppure 2 adulti e 2 bambini', en: 'or 2 adults and 2 children' },
       },
     ],
-    rows: [
-      { period: periods.offSeason, prices: [70, 75] },
-      { period: periods.easterOctober, prices: [75, 80] },
-      { period: periods.mayDay, prices: [75, 80] },
-      { period: periods.june2, prices: [75, 80] },
-      { period: periods.july, prices: [75, 80] },
-      { period: periods.august, prices: [80, 85] },
-    ],
   },
 ];
 
-/** Supplemento colazione a persona (€) */
-export const breakfastRates: { name: Localized; price: number }[] = [
-  { name: { it: 'Italiana', en: 'Italian breakfast' }, price: 10 },
-  { name: { it: 'Continentale', en: 'Continental breakfast' }, price: 12 },
-];
+/** Tutti i prezzi a notte (€) di una camera, in ogni periodo */
+export const pricesOf = (columns: RateColumn[]) =>
+  ratePeriods.flatMap((period: RatePeriod) => columns.map((column) => period[column.price]));

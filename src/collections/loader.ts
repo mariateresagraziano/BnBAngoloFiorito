@@ -3,6 +3,7 @@
 import { AboutQuery } from '@graphql/query/about';
 import { HoursQuery } from '@graphql/query/hours';
 import { LegalQuery } from '@graphql/query/legal';
+import { MinimumStaysQuery, RatePeriodsQuery, RatesPageQuery } from '@graphql/query/rates';
 import { RoomsPageQuery, RoomsQuery } from '@graphql/query/rooms';
 import { defaultLang, langs } from '@i18n/config';
 import { datoQuery } from '@lib/datocms';
@@ -50,4 +51,13 @@ export const roomsLoader = async () => {
     if (!name) throw new Error('DatoCMS: una camera non ha il nome');
     return { ...room, id: name.toLowerCase() };
   });
+};
+
+export const ratePeriodsLoader = async () => (await datoQuery(RatePeriodsQuery)).allRatePeriods;
+
+export const minimumStaysLoader = async () => (await datoQuery(MinimumStaysQuery)).allMinimumStays;
+
+export const ratesPageLoader = async () => {
+  const { ratePage } = await datoQuery(RatesPageQuery);
+  return singleton('Tariffe: condizioni', ratePage);
 };

@@ -48,6 +48,35 @@ export const roomSchema = z.object({
   photos,
 });
 
+/** Prezzo in euro */
+const price = z.number().positive();
+
+export const ratePeriodSchema = z.object({
+  position: z.number(),
+  period: localizedText,
+  oxfordOne: price,
+  oxfordTwo: price,
+  africaTwo: price,
+  africaThree: price,
+});
+
+export const minimumStaySchema = z.object({
+  position: z.number(),
+  period: localizedText,
+  nights: z.number().int().positive(),
+});
+
+export const ratesPageSchema = z.object({
+  updatedOn: z.iso.date(),
+  italianBreakfast: price,
+  continentalBreakfast: price,
+  minimumStayText: localizedText,
+  taxText: localizedText,
+  depositText: localizedText,
+  hoursText: localizedText,
+  cancellationText: localizedText,
+});
+
 export const hoursSchema = z.object({
   checkInFrom: time,
   checkInTo: time,
