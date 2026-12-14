@@ -251,6 +251,72 @@ type GlobalSeoField {
   twitterAccount: String
 }
 
+type HouseRuleModelBodyField {
+  blocks: [String!]!
+  inlineBlocks: [String!]!
+  links: [String!]!
+  value: JsonField!
+}
+
+type HouseRuleModelBodyFieldMultiLocaleField {
+  locale: SiteLocale
+  value: HouseRuleModelBodyField
+}
+
+"""Record of type Regolamento (house_rule)"""
+type HouseRuleRecord implements RecordInterface {
+  _allBodyLocales(
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): [HouseRuleModelBodyFieldMultiLocaleField!]
+  _allTitleLocales(
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): [StringMultiLocaleField!]
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _locales: [SiteLocale!]!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  body(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): HouseRuleModelBodyField
+  id: ItemId!
+  title(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): String
+}
+
 input ImgixParams {
   """
   Aspect Ratio
@@ -2236,6 +2302,8 @@ enum ItemStatus {
   published
 }
 
+scalar JsonField
+
 scalar MetaTagAttributes
 
 enum MuxThumbnailFitMode {
@@ -2300,6 +2368,72 @@ input OrientationFilter {
   neq: UploadOrientation
 }
 
+type PrivacyPolicyModelBodyField {
+  blocks: [String!]!
+  inlineBlocks: [String!]!
+  links: [String!]!
+  value: JsonField!
+}
+
+type PrivacyPolicyModelBodyFieldMultiLocaleField {
+  locale: SiteLocale
+  value: PrivacyPolicyModelBodyField
+}
+
+"""Record of type Privacy policy (privacy_policy)"""
+type PrivacyPolicyRecord implements RecordInterface {
+  _allBodyLocales(
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): [PrivacyPolicyModelBodyFieldMultiLocaleField!]
+  _allTitleLocales(
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): [StringMultiLocaleField!]
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _locales: [SiteLocale!]!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  body(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): PrivacyPolicyModelBodyField
+  id: ItemId!
+  title(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): String
+}
+
 """The query root for this schema"""
 type Query {
   """Returns meta information regarding an assets collection"""
@@ -2340,6 +2474,17 @@ type Query {
   ): [FileField!]!
 
   """Returns the single instance record"""
+  houseRule(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): HouseRuleRecord
+
+  """Returns the single instance record"""
   openingHour(
     """The locale to use to fetch the field's content"""
     locale: SiteLocale
@@ -2349,6 +2494,17 @@ type Query {
     """
     fallbackLocales: [SiteLocale!]
   ): OpeningHourRecord
+
+  """Returns the single instance record"""
+  privacyPolicy(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): PrivacyPolicyRecord
 
   """Returns a specific asset"""
   upload(
@@ -2458,6 +2614,11 @@ input StringMatchesFilter {
   pattern: String!
   caseSensitive: BooleanType = false
   regexp: BooleanType = true
+}
+
+type StringMultiLocaleField {
+  locale: SiteLocale
+  value: String
 }
 
 type Tag {

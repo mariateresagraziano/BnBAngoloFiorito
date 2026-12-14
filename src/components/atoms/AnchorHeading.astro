@@ -1,0 +1,14 @@
+---
+// Titolo di sezione con ancora, per i testi Structured Text di DatoCMS.
+import type { Heading } from 'datocms-structured-text-utils';
+import { headingSlug } from '@lib/structuredText';
+
+interface Props {
+  node: Heading;
+}
+
+const { node } = Astro.props;
+const Tag = `h${node.level}` as 'h3';
+---
+
+<Tag id={headingSlug(node)}><slot /></Tag>

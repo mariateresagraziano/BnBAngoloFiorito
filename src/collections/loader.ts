@@ -1,6 +1,8 @@
 // Loader delle collezioni: leggono i contenuti da DatoCMS (query in src/graphql/query/).
 // Un contenuto mancante è un errore e ferma la build.
 import { HoursQuery } from '@graphql/query/hours';
+import { LegalQuery } from '@graphql/query/legal';
+import { defaultLang, langs } from '@i18n/config';
 import { datoQuery } from '@lib/datocms';
 
 /** Scheda unica (es. "Orari"): collezione con un solo elemento, da leggere con getSingleton (src/lib/content.ts). */
@@ -12,4 +14,19 @@ function singleton<T extends object>(label: string, record: T | null) {
 export const hoursLoader = async () => {
   const { openingHour } = await datoQuery(HoursQuery);
   return singleton('Orari', openingHour);
+};
+
+/** Regolamento e privacy: un elemento per pagina e lingua, es. "it/policy". Obbligatori solo in italiano. */
+export const legalLoader = async () => {
+  const entries = await Promise.all(
+    langs.map(async (lang) => {
+      const pages = await datoQuery(LegalQuery, { locale: lang });
+      return Object.entries(pages).flatMap(([slug, page]) => {
+        if (page?.title && page.body) return [{ id: `${lang}/${slug}`, title: page.title, body: page.body.value }];
+        if (lang === defaultLang) throw new Error(`DatoCMS: manca il testo italiano della pagina "${slug}"`);
+        return [];
+      });
+    }),
+  );
+  return entries.flat();
 };

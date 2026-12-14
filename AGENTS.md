@@ -12,7 +12,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 Components in `src/components/` follow atomic design. When markup repeats, extract it to the lowest fitting level and reuse it.
 
-- `atoms/` – smallest UI pieces, no dependencies on other components (Button, Logo, NavLink, SectionHeading, IconTag, FormField)
+- `atoms/` – smallest UI pieces, no dependencies on other components (Button, Logo, NavLink, SectionHeading, AnchorHeading, IconTag, FormField)
 - `molecules/` – small groups of atoms (ContactList, SocialLinks, LanguageSwitcher, IconList, MediaBlock, RoomCard, PriceCard, InfoCard, PlaceCard, PhotoGrid, DataTable, PolicyConsent, MapEmbed)
 - `organisms/` – page sections (TopBar, Header, MobileNav, Footer, HeroCarousel, ImageSlider, PageTitle, Motto, TileDivider, RoomsSection, RoomDetail, AmenitiesSection, MediaList, PlacesSection, CtaBand, GallerySection, MapSection, ProseSection, ContactForm, ContactCard)
 - `templates/` – page layouts (BaseLayout)
@@ -22,7 +22,7 @@ Standalone links (menus, top bar, footer, contacts) use `NavLink` / the `pill-li
 
 Shared client scripts live in `src/scripts/` (e.g. `lightbox.ts`: PhotoSwipe for any `[data-lightbox]` container); build-time helpers in `src/lib/` (e.g. `toLightboxImages`). Galleries load images with `import.meta.glob` + `imagesByPrefix` (`src/data/images.ts`), so adding a file with the right prefix adds the photo.
 
-UI strings (all microcopy) live in one dictionary per language, `src/i18n/it.ts` (reference keys) and `en.ts`, with `{n}`-style placeholders filled by `t(key, { n })`; structured content (contacts, rooms, amenities, rates…) in `src/data/*.ts` with `Record<Lang, string>` fields; long-form text (terms, privacy) as Markdown in the `legal` content collection (`src/content/legal/<lang>/<slug>.md`, Italian fallback). All of it will later move to DatoCMS.
+UI strings (all microcopy) live in one dictionary per language, `src/i18n/it.ts` (reference keys) and `en.ts`, with `{n}`-style placeholders filled by `t(key, { n })`; structured content (contacts, rooms, amenities, rates…) in `src/data/*.ts` with `Record<Lang, string>` fields; long-form text (terms, privacy) comes from DatoCMS as Structured Text (`legal` collection, ids `<lang>/<slug>`, Italian fallback with a notice), rendered by `LegalPage` with `@datocms/astro` and `AnchorHeading`. What is still in `src/data/` will move to DatoCMS step by step, following the rules below.
 
 Languages are listed once in `src/i18n/config.ts` (also used by `astro.config.mjs`); helpers (`useTranslations`, `localizePath`, `langPaths`) and the menu are in `src/i18n/ui.ts`. To add a language: entry in `config.ts` + a dictionary registered in `ui.ts` + the `Record<Lang, …>` fields still in `src/data/`.
 
