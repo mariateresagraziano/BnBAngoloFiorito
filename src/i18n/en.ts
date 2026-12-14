@@ -77,6 +77,7 @@ export const en: Dictionary = {
   'services.ctaTitle': 'We look forward to welcoming you',
   'location.title': 'Civitavecchia and surroundings',
   'location.ctaTitle': 'Come and explore the area',
+  'booking.direct': 'Book directly with us, with no intermediaries.',
   'booking.intro': 'Fill out the following form to contact the property and request room availability.',
   'booking.whatsapp': 'Bookings are also possible via WhatsApp.',
   'rates.updated': 'Last updated',

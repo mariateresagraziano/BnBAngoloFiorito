@@ -18,6 +18,8 @@ export interface Room {
   image: ImageMetadata;
   gallery: Photo[];
   description: Localized;
+  guests: Localized;
+  beds: Localized;
   /** Dati chiave mostrati come etichette sotto il nome (ospiti, letti) */
   facts: IconItem[];
   /** Caratteristiche brevi mostrate nella card in home */
@@ -84,6 +86,8 @@ export const rooms: Room[] = await Promise.all(
     return {
       ...base,
       description,
+      guests,
+      beds,
       gallery: photos,
       facts: [
         { icon: 'fa6-solid:user-group', text: guests },

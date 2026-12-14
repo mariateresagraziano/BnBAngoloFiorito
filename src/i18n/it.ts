@@ -77,6 +77,7 @@ export const it = {
   'services.ctaTitle': "Ti aspettiamo all'Angolo Fiorito",
   'location.title': 'Civitavecchia e Dintorni',
   'location.ctaTitle': 'Vieni a scoprire i dintorni',
+  'booking.direct': 'Prenota direttamente con noi, senza intermediari.',
   'booking.intro': 'Compila il seguente form per contattare la struttura e richiedere la disponibilità della camera.',
   'booking.whatsapp': 'È possibile prenotare anche tramite WhatsApp.',
   'rates.updated': 'Ultimo aggiornamento del listino',
