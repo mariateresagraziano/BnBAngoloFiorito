@@ -6,3 +6,6 @@ export function formatTime(time: string, lang: Lang): string {
   const hour = Number(h);
   return lang === 'en' ? `${hour % 12 || 12}.${m} ${hour < 12 ? 'a.m.' : 'p.m.'}` : `${hour}.${m}`;
 }
+
+/** Testo semplice di DatoCMS diviso in paragrafi: li separa una riga vuota */
+export const paragraphs = (text: string) => text.split(/\n\s*\n/);

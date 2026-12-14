@@ -13,6 +13,14 @@ export const AboutQuery = graphql(
   `
     query AboutQuery {
       aboutPage {
+        galleryIntro: _allGalleryIntroLocales {
+          locale
+          value
+        }
+        whereText: _allWhereTextLocales {
+          locale
+          value
+        }
         gardenPhotos {
           ...PhotoFragment
         }

@@ -1,9 +1,21 @@
 // Schemi delle collezioni: controllano i dati durante la build, che si ferma se qualcosa manca o è sbagliato.
+import { defaultLang, langs, type Lang } from '@i18n/config';
 import { z } from 'astro/zod';
 import { isDocument, type Document } from 'datocms-structured-text-utils';
 
 /** Orario nel formato "15:00" */
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+
+/** Testo tradotto → { it, en… }. Obbligatorio in italiano; le lingue mancanti mostrano l'italiano. */
+const localizedText = z.array(z.object({ locale: z.string().nullable(), value: z.string().nullable() })).transform((list, ctx) => {
+  const find = (lang: Lang) => list.find((item) => item.locale === lang)?.value?.trim();
+  const fallback = find(defaultLang);
+  if (!fallback) {
+    ctx.addIssue({ code: 'custom', message: 'manca il testo in italiano' });
+    return z.NEVER;
+  }
+  return Object.fromEntries(langs.map((lang) => [lang, find(lang) || fallback])) as Record<Lang, string>;
+});
 
 /** Galleria di foto, con le dimensioni riportate al massimo chiesto a DatoCMS (2400 px) */
 const photos = z
@@ -17,6 +29,8 @@ const photos = z
   );
 
 export const aboutSchema = z.object({
+  galleryIntro: localizedText,
+  whereText: localizedText,
   gardenPhotos: photos,
   bnbPhotos: photos,
   cityPhotos: photos,
