@@ -28,6 +28,14 @@ const photos = z
     }),
   );
 
+export const homePageSchema = z.object({
+  slideBnb: localizedText,
+  slideRooms: localizedText,
+  slideLocation: localizedText,
+  mottoText: localizedText,
+  amenitiesIntro: localizedText,
+});
+
 export const aboutSchema = z.object({
   galleryIntro: localizedText,
   whereText: localizedText,

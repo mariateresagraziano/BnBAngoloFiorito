@@ -1,5 +1,6 @@
 ---
-// Contenuti statici provvisori: verranno sostituiti dai dati di DatoCMS.
+// Testi dalla scheda "Home" di DatoCMS.
+import { getSingleton } from '@lib/content';
 import BaseLayout from '../templates/BaseLayout.astro';
 import HeroCarousel from '../organisms/HeroCarousel.astro';
 import PageTitle from '../organisms/PageTitle.astro';
@@ -22,34 +23,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const content = {
-  it: {
-    amenitiesIntro: 'I proprietari vivono nella stessa struttura e sono sempre disponibili ad aiutare i loro ospiti.',
-    slides: [
-      'Un angolo fiorito nel quale rilassarsi tra i profumi e i colori del Mediterraneo.',
-      'Due camere, dotate di tutti i comfort, immerse nel silenzio e nella quiete di un quartiere residenziale.',
-      "Il posto ideale per una sosta a due passi da Roma, adatto a chi vuole combinare mare e città d'arte.",
-    ],
-  },
-  en: {
-    amenitiesIntro:
-      'The owners live in the same structure and are always available to help guests arranging their stay and trips in the area nearby.',
-    slides: [
-      'A flowered corner that offers a unique opportunity to relax among the colors and fragrances of the Mediterranean.',
-      'Two rooms are equipped with all comforts. They are immersed in the silence of a residential neighborhood.',
-      'The ideal place for a stop a few steps from Rome, suitable for those who want to combine sea and city.',
-    ],
-  },
-}[lang];
+const home = await getSingleton('homePage');
 
 const slides = [
-  { image: introBnb, title: t('home.slideBnb'), cta: t('cta.about'), href: '/chi-siamo' },
-  { image: introCamere, title: t('section.rooms'), cta: t('cta.book'), href: '/prenota' },
-  { image: introLocation, title: t('home.slideLocation'), cta: t('cta.explore'), href: '/location' },
-].map(({ image, title, cta, href }, i) => ({
+  { image: introBnb, title: t('home.slideBnb'), text: home.slideBnb, cta: t('cta.about'), href: '/chi-siamo' },
+  { image: introCamere, title: t('section.rooms'), text: home.slideRooms, cta: t('cta.book'), href: '/prenota' },
+  { image: introLocation, title: t('home.slideLocation'), text: home.slideLocation, cta: t('cta.explore'), href: '/location' },
+].map(({ image, title, text, cta, href }) => ({
   image,
   title,
-  text: content.slides[i],
+  text: text[lang],
   cta: { label: cta, href: localizePath(href, lang) },
 }));
 
@@ -82,5 +65,5 @@ const structuredData = {
   <Motto lang={lang} showButton />
   <TileDivider />
   <RoomsSection lang={lang} />
-  <AmenitiesSection lang={lang} intro={content.amenitiesIntro} />
+  <AmenitiesSection lang={lang} intro={home.amenitiesIntro[lang]} />
 </BaseLayout>

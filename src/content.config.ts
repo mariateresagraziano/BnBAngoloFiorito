@@ -5,6 +5,7 @@ import * as schema from '@collections/schema';
 
 export const collections = {
   about: defineCollection({ loader: loader.aboutLoader, schema: schema.aboutSchema }),
+  homePage: defineCollection({ loader: loader.homePageLoader, schema: schema.homePageSchema }),
   hours: defineCollection({ loader: loader.hoursLoader, schema: schema.hoursSchema }),
   legal: defineCollection({ loader: loader.legalLoader, schema: schema.legalSchema }),
   locationPage: defineCollection({ loader: loader.locationPageLoader, schema: schema.locationPageSchema }),
