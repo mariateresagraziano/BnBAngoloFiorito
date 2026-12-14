@@ -1,8 +1,11 @@
 ---
-// Pagina di solo testo da Markdown (src/content/legal/<lang>/<slug>.md).
+// Pagina di solo testo (regolamento, privacy) dalla collezione `legal`, scritta su DatoCMS.
 // Se manca la traduzione mostra la versione italiana con un avviso.
 import { seo } from '../../data/seo';
-import { getCollection, render } from 'astro:content';
+import { StructuredText } from '@datocms/astro/StructuredText';
+import { getEntry } from 'astro:content';
+import { getHeadings } from '@lib/structuredText';
+import AnchorHeading from '../atoms/AnchorHeading.astro';
 import BaseLayout from '../templates/BaseLayout.astro';
 import PageTitle from '../organisms/PageTitle.astro';
 import ProseSection from '../organisms/ProseSection.astro';
@@ -16,14 +19,12 @@ interface Props {
 const { lang, slug } = Astro.props;
 const t = useTranslations(lang);
 
-const entries = await getCollection('legal');
-const translated = entries.find((e) => e.id === `${lang}/${slug}`);
-const entry = translated ?? entries.find((e) => e.id === `${defaultLang}/${slug}`);
-if (!entry) throw new Error(`Contenuto mancante: legal/${defaultLang}/${slug}.md`);
+const translated = await getEntry('legal', `${lang}/${slug}`);
+const entry = translated ?? (await getEntry('legal', `${defaultLang}/${slug}`));
+if (!entry) throw new Error(`Contenuto mancante: legal ${defaultLang}/${slug}`);
 
-const { Content, headings } = await render(entry);
-// Indice: i titoli di sezione (### nel Markdown)
-const toc = headings.filter((h) => h.depth === 3);
+// Indice: i titoli di sezione
+const toc = getHeadings(entry.data.body);
 const contentLang = translated ? lang : defaultLang;
 ---
 
@@ -53,6 +54,6 @@ const contentLang = translated ? lang : defaultLang;
         </nav>
       )
     }
-    <Content />
+    <StructuredText data={entry.data.body} nodeOverrides={{ heading: AnchorHeading }} />
   </ProseSection>
 </BaseLayout>

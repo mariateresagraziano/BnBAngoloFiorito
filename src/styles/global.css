@@ -1,6 +1,10 @@
-@import "tailwindcss";
+/* Classi cercate solo in src/ (non in documentazione e script)… */
+@import "tailwindcss" source("..");
 @import "@fontsource/allison";
 @import "@fontsource/new-tegomin";
+
+/* …ed escluso lo schema di DatoCMS, che contiene parole come "blur" o "sepia" */
+@source not "../graphql";
 
 @plugin "@tailwindcss/typography";
 

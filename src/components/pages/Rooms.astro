@@ -1,5 +1,5 @@
 ---
-// Contenuti statici provvisori: verranno sostituiti dai dati di DatoCMS.
+import { getSingleton } from '@lib/content';
 import { seo } from '../../data/seo';
 import BaseLayout from '../templates/BaseLayout.astro';
 import PageTitle from '../organisms/PageTitle.astro';
@@ -15,16 +15,13 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const intro = {
-  it: 'Il B&B si compone di due camere a tema, la camera Africa e la camera Oxford, ognuna delle quali rispecchia le variegate esperienze internazionali della sua proprietaria.',
-  en: 'The B&B consists of two theme rooms, Africa room and Oxford room, each reflecting the varied international experiences of its owner.',
-}[lang];
+const { intro } = await getSingleton('roomsPage');
 ---
 
 <BaseLayout title={t('section.rooms')} description={seo.rooms.description[lang]}>
   <PageTitle>{t('section.rooms')}</PageTitle>
 
-  <p class="container mx-auto max-w-3xl px-4 pt-14 text-center text-lg leading-relaxed">{intro}</p>
+  <p class="container mx-auto max-w-3xl px-4 pt-14 text-center text-lg leading-relaxed">{intro[lang]}</p>
 
   {
     rooms.map((room, i) => (

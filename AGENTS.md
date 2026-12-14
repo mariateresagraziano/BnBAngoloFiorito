@@ -1,46 +1,52 @@
-﻿## Development
+# B&B Angolo Fiorito
 
-When starting the dev server, use background mode:
+Static Astro site in Italian and English, content from DatoCMS, deployed via FTP to Aruba (Apache + PHP).
 
-```
-astro dev --background
-```
+## Development
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+- Use the Node version in `.nvmrc`.
+- Start the dev server in background mode: `astro dev --background` (then `astro dev stop | status | logs`).
+- Before finishing: `astro check` and `astro build` must pass.
+- Contents are read at startup: restart the server (or press `s` + Enter) to see changes made on DatoCMS.
 
-## Component structure (atomic design)
+## Project structure
 
-Components in `src/components/` follow atomic design. When markup repeats, extract it to the lowest fitting level and reuse it.
+- `src/pages/` – routes only, written once for all languages (`[...lang]`)
+- `src/components/` – atomic design: `atoms`, `molecules`, `organisms`, `templates`, `pages`
+- `src/i18n/` – languages and microcopy (titles, labels, buttons, messages)
+- `src/data/` – content only the developer changes (contacts, SEO, icons, cover images), plus what has not moved to DatoCMS yet
+- `src/collections/`, `src/graphql/` – content from DatoCMS: loaders, schemas, queries
+- `src/lib/` – build-time helpers; `src/scripts/` – browser scripts
+- `scripts/datocms/` – one-off scripts that create models and first contents
+- `public/` – files copied as they are, including the PHP for the forms
 
-- `atoms/` – smallest UI pieces, no dependencies on other components (Button, Logo, NavLink, SectionHeading, IconTag, FormField)
-- `molecules/` – small groups of atoms (ContactList, SocialLinks, LanguageSwitcher, IconList, MediaBlock, RoomCard, PriceCard, InfoCard, PlaceCard, PhotoGrid, DataTable, PolicyConsent, MapEmbed)
-- `organisms/` – page sections (TopBar, Header, MobileNav, Footer, HeroCarousel, ImageSlider, PageTitle, Motto, TileDivider, RoomsSection, RoomDetail, AmenitiesSection, MediaList, PlacesSection, CtaBand, GallerySection, MapSection, ProseSection, ContactForm, ContactCard)
-- `templates/` – page layouts (BaseLayout)
-- `pages/` – full page compositions taking `lang`; route files in `src/pages/` and `src/pages/en/` only render these
+## Conventions
 
-Standalone links (menus, top bar, footer, contacts) use `NavLink` / the `pill-link` utility (soft pill hover, `aria-current` = selected); on green surfaces add `pill-light` to a container. Links inside running text keep daisyUI `link`.
+- Reuse existing components; when markup repeats, extract it to the lowest fitting level.
+- Never hardcode interface text in components: add it to every dictionary in `src/i18n/`.
+- Languages are defined only in `src/i18n/config.ts`. Do not assume there are just two.
 
-Shared client scripts live in `src/scripts/` (e.g. `lightbox.ts`: PhotoSwipe for any `[data-lightbox]` container); build-time helpers in `src/lib/` (e.g. `toLightboxImages`). Galleries load images with `import.meta.glob` + `imagesByPrefix` (`src/data/images.ts`), so adding a file with the right prefix adds the photo.
+## DatoCMS
 
-UI strings live in `src/i18n/ui.ts`; structured content (contacts, rooms, amenities, rates…) in `src/data/*.ts` with `Record<Lang, string>` fields; long-form text (terms, privacy) as Markdown in the `legal` content collection (`src/content/legal/<lang>/<slug>.md`, Italian fallback). All of it will later move to DatoCMS.
+The editor is not technical and the plan is Free (300 records, 200 MB of files), so:
 
-## Hosting and forms
+- Add a field only if the editor will really change it (descriptions, opening hours, prices, gallery photos, terms, privacy policy). Icons, slugs, links and layout stay in the code.
+- Labels and hints are in Italian; the menu mirrors the site pages.
+- Write each piece of information once.
+- Italian is required, other languages are optional and fall back to Italian.
+- Missing or invalid required content must stop the build: loaders throw, schemas really validate.
+- Resize photos to 2400 px on the long side before uploading.
+- Use the primary environment only, no sandboxes.
 
-The site is a static build deployed via FTP to Aruba (Apache + PHP). Files in `public/` are copied as-is:
+To add a content:
 
-- `public/api/mail.php` handles both forms (`type=contatti|prenotazione`), verifies Cloudflare Turnstile server-side, replies JSON `{ ok, code }`; messages are translated client-side in `ContactForm.astro`. Secrets go in `public/api/config.php` (git-ignored, copy from `config.example.php`); the Turnstile site key comes from `PUBLIC_TURNSTILE_SITE_KEY` (`.env`).
-- `public/.htaccess` redirects the old `*.php` URLs and serves `404.html`.
-- PHP does not run under `astro dev`: test the forms on Aruba (or a local PHP server).
+1. Create the model with a one-off script in `scripts/datocms/` (API keys must be singular).
+2. Run `npm run dato:schema` to regenerate the GraphQL types (never edit them by hand).
+3. Add the query in `src/graphql/query/`, the loader and schema in `src/collections/`, the collection in `src/content.config.ts`.
 
-## Documentation
+`DATOCMS_API_TOKEN` (read-only) is for the build; `DATOCMS_CMA_TOKEN` (full access) only for the scripts.
 
-Full documentation: https://docs.astro.build
+## Forms
 
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- `public/api/mail.php` handles both forms and verifies Cloudflare Turnstile. PHP does not run under `astro dev`: test on Aruba or a local PHP server.
+- Secrets stay out of git: `.env`, `.env.production`, `public/api/config.php` (each has an example file or entry in `.env.example`).

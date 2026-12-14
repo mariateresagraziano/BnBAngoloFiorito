@@ -1,0 +1,8 @@
+---
+import Booking from '../../components/pages/Booking.astro';
+import { langPaths } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+---
+
+<Booking lang={Astro.props.lang} />

@@ -5,7 +5,8 @@ import Header from '../organisms/Header.astro';
 import MobileNav from '../organisms/MobileNav.astro';
 import Footer from '../organisms/Footer.astro';
 import { getImage } from 'astro:assets';
-import { getLangFromUrl, languages, switchLangPath, type Lang } from '../../i18n/ui';
+import { languages } from '../../i18n/config';
+import { getLangFromUrl, langs, switchLangPath } from '../../i18n/ui';
 import { shareImage, siteName } from '../../data/seo';
 
 interface Props {
@@ -22,8 +23,8 @@ const lang = getLangFromUrl(Astro.url);
 const fullTitle = title.includes('Angolo Fiorito') ? title : `${title} · ${siteName}`;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
-const alternates = (Object.keys(languages) as Lang[]).map((l) => ({ lang: l, href: new URL(switchLangPath(Astro.url, l), site).href }));
-const ogLocale = { it: 'it_IT', en: 'en_US' }[lang];
+const alternates = langs.map((l) => ({ lang: l, href: new URL(switchLangPath(Astro.url, l), site).href }));
+const ogLocale = languages[lang].replace('-', '_');
 
 // Anteprima dei link condivisi: 1200×630 ritagliata
 const og = await getImage({ src: shareImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });

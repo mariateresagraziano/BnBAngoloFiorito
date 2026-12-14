@@ -1,13 +1,18 @@
+// Collezioni dei contenuti modificabili dall'editor (loader e schemi in src/collections/).
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import * as loader from '@collections/loader';
+import * as schema from '@collections/schema';
 
-// Testi lunghi (regolamento, privacy): un file Markdown per lingua, es. it/regolamento.md
-const legal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
-  schema: z.object({
-    title: z.string(),
-  }),
-});
-
-export const collections = { legal };
+export const collections = {
+  about: defineCollection({ loader: loader.aboutLoader, schema: schema.aboutSchema }),
+  homePage: defineCollection({ loader: loader.homePageLoader, schema: schema.homePageSchema }),
+  hours: defineCollection({ loader: loader.hoursLoader, schema: schema.hoursSchema }),
+  legal: defineCollection({ loader: loader.legalLoader, schema: schema.legalSchema }),
+  locationPage: defineCollection({ loader: loader.locationPageLoader, schema: schema.locationPageSchema }),
+  minimumStays: defineCollection({ loader: loader.minimumStaysLoader, schema: schema.minimumStaySchema }),
+  ratePeriods: defineCollection({ loader: loader.ratePeriodsLoader, schema: schema.ratePeriodSchema }),
+  ratesPage: defineCollection({ loader: loader.ratesPageLoader, schema: schema.ratesPageSchema }),
+  rooms: defineCollection({ loader: loader.roomsLoader, schema: schema.roomSchema }),
+  roomsPage: defineCollection({ loader: loader.roomsPageLoader, schema: schema.roomsPageSchema }),
+  servicesPage: defineCollection({ loader: loader.servicesPageLoader, schema: schema.servicesPageSchema }),
+};

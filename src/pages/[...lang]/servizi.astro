@@ -1,0 +1,8 @@
+---
+import Services from '../../components/pages/Services.astro';
+import { langPaths } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+---
+
+<Services lang={Astro.props.lang} />

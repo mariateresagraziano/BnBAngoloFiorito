@@ -1,0 +1,190 @@
+[
+  {
+    "name": "Servizi",
+    "api_key": "service_page",
+    "hint": "Descrizioni della pagina Servizi. La sezione \"In breve\" compare anche in home.",
+    "sections": [
+      {
+        "title": "In breve",
+        "fields": [
+          {
+            "api_key": "amenity_breakfast",
+            "label": "Colazione",
+            "value": {
+              "it": "Italiana o continentale",
+              "en": "Italian or continental breakfast"
+            }
+          },
+          {
+            "api_key": "amenity_parking",
+            "label": "Parcheggio",
+            "value": {
+              "it": "Parcheggio privato gratuito situato all'interno della struttura",
+              "en": "Private car park located inside the structure which is available for our guests, free of charge"
+            }
+          },
+          {
+            "api_key": "amenity_luggage",
+            "label": "Deposito bagagli",
+            "value": {
+              "it": "Per gli ospiti che effettuano il check-in anticipato o il check-out tardivo",
+              "en": "For guests who check in early or check out late"
+            }
+          },
+          {
+            "api_key": "amenity_pets",
+            "label": "Animali domestici",
+            "value": {
+              "it": "Non accettiamo animali domestici. Tuttavia nella struttura vive un cane di piccola taglia molto coccolone",
+              "en": "We do not accept animals. However a very cuddly small dog lives in the property."
+            }
+          },
+          {
+            "api_key": "amenity_shuttle",
+            "label": "Navetta",
+            "value": {
+              "it": "Servizio a pagamento da/per stazione, porto e aeroporto di Fiumicino",
+              "en": "Paid pick-up service to and from the train station, the port and Fiumicino airport."
+            }
+          },
+          {
+            "api_key": "amenity_cleaning",
+            "label": "Pulizia",
+            "value": {
+              "it": "Camere pulite e igienizzate a giorni alterni o su richiesta",
+              "en": "Clean and sanitized rooms every other day or on request"
+            }
+          },
+          {
+            "api_key": "amenity_wifi",
+            "label": "Wi-Fi",
+            "value": {
+              "it": "Richiedete la password al check-in",
+              "en": "Request your password at check-in"
+            }
+          },
+          {
+            "api_key": "amenity_tv",
+            "label": "TV schermo piatto",
+            "value": {
+              "it": "Per un po' di relax",
+              "en": "For a little relaxation"
+            }
+          },
+          {
+            "api_key": "amenity_bathroom",
+            "label": "Bagno in camera",
+            "value": {
+              "it": "Ogni camera ha il suo bagno privato con tutti i comfort",
+              "en": "Each room has its own private bathroom with all amenities"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Gli spazi della struttura",
+        "fields": [
+          {
+            "api_key": "space_veranda",
+            "label": "Veranda",
+            "value": {
+              "it": "Un luogo comune dove assaporare la vostra colazione con comodità. L’utilizzo della cucina è riservato solo alla preparazione della colazione ordinata dagli ospiti paganti. Siamo comunque felici di offrire, in qualunque momento della giornata, una tazza di caffè o tè agli ospiti che lo chiederanno.",
+              "en": "A common place to enjoy your breakfast in comfort. The use of the kitchen is reserved only for the preparation of breakfast ordered by paying guests. However, we are happy to offer, at any time of the day, a cup of coffee or tea to guests who ask for it."
+            }
+          },
+          {
+            "api_key": "space_parking",
+            "label": "Parcheggio Gratuito",
+            "value": {
+              "it": "Mettiamo a disposizione dei nostri ospiti un parcheggio privato gratuito situato all'interno della struttura.",
+              "en": "We have a free private parking located inside the structure available to our guests."
+            }
+          },
+          {
+            "api_key": "space_hospitality",
+            "label": "Ospitalità",
+            "value": {
+              "it": "Per accedere alle camere è necessario salire una rampa di scale. Ogni camera è dotata di bagno privato e di tutta la biancheria utile. Telecamere di sicurezza solo all'esterno. I proprietari saranno sempre disponibili per qualsiasi bisogno.",
+              "en": "To access the rooms it is necessary to go up a flight of stairs. Each room has a private bathroom and all useful linens. Security cameras outside only. The owners will always be available for any need."
+            }
+          },
+          {
+            "api_key": "space_shuttle",
+            "label": "Navetta",
+            "value": {
+              "it": "Agli ospiti sprovvisti di mezzo proprio verrà offerto un servizio navetta a pagamento da/per la stazione, il porto di Civitavecchia e l'aeroporto di Fiumicino.",
+              "en": "Guests without their own vehicle will be offered a paid shuttle service to / from the train station, the port of Civitavecchia and Fiumicino airport."
+            }
+          },
+          {
+            "api_key": "space_garden",
+            "label": "Giardino",
+            "value": {
+              "it": "La struttura è immersa nel verde di un giardino di 1000mq con un'ottima esposizione solare. Gli ospiti hanno accesso libero nella parte posteriore della struttura, arredata con tavoli e sedie. Liberi di godere del relax offerto dal giardino e dell'accoglienza dei proprietari e del loro cagnolino che qui risiedono.",
+              "en": "The villa is found on a 1000sqm lot rich in Mediterranean vegetation and sunshine. In the garden, guests may enjoy breakfast and the hospitality of the owners."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Nei dintorni",
+    "api_key": "location_page",
+    "hint": "Descrizioni dei luoghi della pagina Nei dintorni.",
+    "sections": [
+      {
+        "fields": [
+          {
+            "api_key": "place_beaches",
+            "label": "Le spiagge",
+            "value": {
+              "it": "Facilmente raggiungibili le spiagge di Santa Marinella, Tarquinia e Santa Severa.",
+              "en": "The beaches of Santa Marinella, Tarquinia and Santa Severa are within easy reach."
+            }
+          },
+          {
+            "api_key": "place_restaurants",
+            "label": "Ristoranti e Locali",
+            "value": {
+              "it": "Ampia scelta di ristoranti sul mare, bar e locali per i più giovani.",
+              "en": "Wide choice of seaside restaurants, bars and clubs for the youngest."
+            }
+          },
+          {
+            "api_key": "place_castle",
+            "label": "Il castello di Santa Severa",
+            "value": {
+              "it": "A pochi chilometri da Civitavecchia, è uno dei luoghi più suggestivi del Lazio, un patrimonio di enorme valore storico e culturale.",
+              "en": "It is one of the most evocative places in Lazio, a heritage of enormous historical and cultural value. It is a few kilometers from Civitavecchia."
+            }
+          },
+          {
+            "api_key": "place_rome",
+            "label": "Roma",
+            "value": {
+              "it": "A soli 45 minuti di treno, con treni che partono per la stazione di San Pietro ogni 30 min.",
+              "en": "Rome is a mere 45 minutes train ride, with trains leaving for St. Peter's station every 30 minutes."
+            }
+          },
+          {
+            "api_key": "place_thermal_baths",
+            "label": "Terme della Ficoncella",
+            "value": {
+              "it": "Le Terme della Ficoncella sono un complesso di vasche naturali con acqua sulfurea, situato a pochi chilometri da Civitavecchia, noto per le proprietà terapeutiche e il panorama sul mare. L'acqua, calda e limpida, è indicata per problemi di pelle e articolari, e la struttura offre un'esperienza termale autentica a un prezzo modesto, con servizi essenziali e parcheggio gratuito.",
+              "en": "The Terme della Ficoncella are a complex of natural pools with sulfurous water, located a few kilometers from Civitavecchia. They are known for their therapeutic properties and the panoramic sea view. The water is warm and clear, and it's recommended for skin and joint problems. The facility offers an authentic thermal experience at a modest price, with essential services and free parking."
+            }
+          },
+          {
+            "api_key": "place_necropolis",
+            "label": "Necropoli",
+            "value": {
+              "it": "Le necropoli etrusche di Cerveteri e Tarquinia rappresentano la più alta testimonianza di questa popolazione che creò la prima cultura urbana del Mediterraneo occidentale sviluppandosi per circa 700 anni, dall’VIII secolo al I secolo a.C., in quella parte del centro Italia che va dal Lazio settentrionale alla Toscana.",
+              "en": "The Etruscan cemeteries at Cerveteri and Tarquinia offer the sole important attestation of this population that created the first urban culture in the western Mediterranean, surviving for around 700 years, from the eighth to the first century B.C., in that part of central Italy extending from northern Latium to Tuscany."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

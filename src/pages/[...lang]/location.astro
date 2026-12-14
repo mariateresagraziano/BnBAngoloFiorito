@@ -1,0 +1,8 @@
+---
+import Location from '../../components/pages/Location.astro';
+import { langPaths } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+---
+
+<Location lang={Astro.props.lang} />

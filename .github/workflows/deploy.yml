@@ -1,0 +1,99 @@
+# Build del sito statico e upload via FTP su Aruba.
+# Configurazione su GitHub: Settings > Secrets and variables > Actions
+#   Secrets:
+#     FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+#     DATOCMS_API_TOKEN      token "Read-only" (mai quello Admin)
+#     DATOCMS_DEPLOY_WEBHOOK indirizzo a cui comunicare l'esito, lo dà DatoCMS creando il build trigger
+#   Variables:
+#     PUBLIC_TURNSTILE_SITE_KEY
+#     FTP_SERVER_DIR         cartella pubblica del sito, con "/" finale (su Aruba di solito è quella col nome del dominio)
+#     FTP_PROTOCOL           opzionale, default "ftps"
+# config.php NON passa da qui: è git-ignored e va caricato a mano una volta sul server.
+name: Deploy su Aruba
+
+on:
+  push:
+    branches: [master]
+  # Avvio dal pulsante di DatoCMS o a mano dalla tab Actions
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Prova senza caricare niente (mostra solo cosa cambierebbe)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Un deploy alla volta; se ne arriva uno nuovo, sostituisce quello in coda
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Senza questi valori il sito verrebbe pubblicato nel posto sbagliato o con il form non funzionante
+      - name: Controlla la configurazione
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          DATOCMS_API_TOKEN: ${{ secrets.DATOCMS_API_TOKEN }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR }}
+        run: |
+          missing=0
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD DATOCMS_API_TOKEN PUBLIC_TURNSTILE_SITE_KEY FTP_SERVER_DIR; do
+            if [ -z "${!name}" ]; then echo "::error::Manca $name"; missing=1; fi
+          done
+          exit $missing
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      # Immagini già ottimizzate: senza, ogni build le riconverte tutte.
+      # La chiave cambia a ogni avvio perché le foto arrivano anche da DatoCMS.
+      - uses: actions/cache@v6
+        with:
+          path: node_modules/.astro/assets
+          key: astro-assets-${{ github.run_id }}
+          restore-keys: astro-assets-
+
+      - run: npm run build
+        env:
+          DATOCMS_API_TOKEN: ${{ secrets.DATOCMS_API_TOKEN }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+
+      # Carica solo i file cambiati. Lo stato è salvato sul server in .ftp-deploy-sync-state.json:
+      # vengono cancellati solo file caricati in precedenza da questa action, quindi config.php
+      # e gli altri file messi a mano restano intatti.
+      # Versione bloccata sul commit perché riceve la password FTP.
+      - uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./dist/
+          server-dir: ${{ vars.FTP_SERVER_DIR }}
+          dry-run: ${{ inputs.dry_run || false }}
+
+      # Così su DatoCMS l'editor vede se la pubblicazione è riuscita
+      - name: Comunica l'esito a DatoCMS
+        if: always() && !inputs.dry_run
+        env:
+          WEBHOOK: ${{ secrets.DATOCMS_DEPLOY_WEBHOOK }}
+          STATUS: ${{ job.status == 'success' && 'success' || 'error' }}
+        run: |
+          [ -n "$WEBHOOK" ] || exit 0
+          curl -fsS --retry 3 -X POST "$WEBHOOK" -H 'Content-Type: application/json' \
+            -d "{\"status\":\"$STATUS\"}" || echo "::warning::Esito non comunicato a DatoCMS"

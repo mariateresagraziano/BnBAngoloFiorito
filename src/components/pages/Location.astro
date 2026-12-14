@@ -12,14 +12,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const content = {
-  it: { title: 'Civitavecchia e Dintorni', ctaTitle: 'Vieni a scoprire i dintorni' },
-  en: { title: 'Civitavecchia and surroundings', ctaTitle: 'Come and explore the area' },
-}[lang];
 ---
 
-<BaseLayout title={content.title} description={seo.location.description[lang]}>
-  <PageTitle>{content.title}</PageTitle>
+<BaseLayout title={t('location.title')} description={seo.location.description[lang]}>
+  <PageTitle>{t('location.title')}</PageTitle>
   <PlacesSection lang={lang} />
-  <CtaBand title={content.ctaTitle} cta={{ label: t('cta.book'), href: localizePath('/prenota', lang) }} />
+  <CtaBand title={t('location.ctaTitle')} cta={{ label: t('cta.book'), href: localizePath('/prenota', lang) }} />
 </BaseLayout>
