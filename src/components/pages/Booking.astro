@@ -16,16 +16,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const intro = {
-  it: {
-    text: 'Compila il seguente form per contattare la struttura e richiedere la disponibilità della camera.',
-    whatsapp: 'È possibile prenotare anche tramite WhatsApp.',
-  },
-  en: {
-    text: 'Fill out the following form to contact the property and request room availability.',
-    whatsapp: 'Bookings are also possible via WhatsApp.',
-  },
-}[lang];
 const whatsappHref = `${site.social.whatsapp}?text=${encodeURIComponent(t('whatsapp.prefill'))}`;
 ---
 
@@ -35,13 +25,13 @@ const whatsappHref = `${site.social.whatsapp}?text=${encodeURIComponent(t('whats
   <section class="container mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-[3fr_2fr]">
     <div>
       <div class="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-box bg-base-200 p-5">
-        <p class="text-lg">{intro.whatsapp}</p>
+        <p class="text-lg">{t('booking.whatsapp')}</p>
         <Button href={whatsappHref} variant="secondary" size="sm" target="_blank" rel="noopener">
           <Icon name="fa6-brands:whatsapp" class="size-4" />
           {t('whatsapp.cta')}
         </Button>
       </div>
-      <p class="mb-4 text-lg leading-relaxed">{intro.text}</p>
+      <p class="mb-4 text-lg leading-relaxed">{t('booking.intro')}</p>
       <ContactForm lang={lang} type="prenotazione" />
     </div>
     <ContactCard />

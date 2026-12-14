@@ -10,7 +10,7 @@ import AmenitiesSection from '../organisms/AmenitiesSection.astro';
 import introBnb from '../../assets/images/home/intro_bnb.jpg';
 import introCamere from '../../assets/images/home/intro_camere.jpg';
 import introLocation from '../../assets/images/home/intro_location.jpg';
-import { localizePath, type Lang } from '../../i18n/ui';
+import { localizePath, useTranslations, type Lang } from '../../i18n/ui';
 import { seo, siteName } from '../../data/seo';
 import { site } from '../../data/site';
 import { roomRates } from '../../data/rates';
@@ -20,35 +20,37 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const t = useTranslations(lang);
 
 const content = {
   it: {
-    title: "Benvenuti all'Angolo Fiorito",
     amenitiesIntro: 'I proprietari vivono nella stessa struttura e sono sempre disponibili ad aiutare i loro ospiti.',
     slides: [
-      { title: 'Bed & Breakfast', text: 'Un angolo fiorito nel quale rilassarsi tra i profumi e i colori del Mediterraneo.', cta: 'Chi siamo', href: '/chi-siamo' },
-      { title: 'Le Nostre Camere', text: 'Due camere, dotate di tutti i comfort, immerse nel silenzio e nella quiete di un quartiere residenziale.', cta: 'Prenota', href: '/prenota' },
-      { title: 'Location', text: "Il posto ideale per una sosta a due passi da Roma, adatto a chi vuole combinare mare e città d'arte.", cta: 'Esplora', href: '/location' },
+      'Un angolo fiorito nel quale rilassarsi tra i profumi e i colori del Mediterraneo.',
+      'Due camere, dotate di tutti i comfort, immerse nel silenzio e nella quiete di un quartiere residenziale.',
+      "Il posto ideale per una sosta a due passi da Roma, adatto a chi vuole combinare mare e città d'arte.",
     ],
   },
   en: {
-    title: 'Welcome to Angolo Fiorito',
     amenitiesIntro:
       'The owners live in the same structure and are always available to help guests arranging their stay and trips in the area nearby.',
     slides: [
-      { title: 'Bed & Breakfast', text: 'A flowered corner that offers a unique opportunity to relax among the colors and fragrances of the Mediterranean.', cta: 'About Us', href: '/chi-siamo' },
-      { title: 'Our Rooms', text: 'Two rooms are equipped with all comforts. They are immersed in the silence of a residential neighborhood.', cta: 'Book now', href: '/prenota' },
-      { title: 'Location', text: 'The ideal place for a stop a few steps from Rome, suitable for those who want to combine sea and city.', cta: 'Explore', href: '/location' },
+      'A flowered corner that offers a unique opportunity to relax among the colors and fragrances of the Mediterranean.',
+      'Two rooms are equipped with all comforts. They are immersed in the silence of a residential neighborhood.',
+      'The ideal place for a stop a few steps from Rome, suitable for those who want to combine sea and city.',
     ],
   },
 }[lang];
 
-const images = [introBnb, introCamere, introLocation];
-const slides = content.slides.map((s, i) => ({
-  image: images[i],
-  title: s.title,
-  text: s.text,
-  cta: { label: s.cta, href: localizePath(s.href, lang) },
+const slides = [
+  { image: introBnb, title: t('home.slideBnb'), cta: t('cta.about'), href: '/chi-siamo' },
+  { image: introCamere, title: t('section.rooms'), cta: t('cta.book'), href: '/prenota' },
+  { image: introLocation, title: t('home.slideLocation'), cta: t('cta.explore'), href: '/location' },
+].map(({ image, title, cta, href }, i) => ({
+  image,
+  title,
+  text: content.slides[i],
+  cta: { label: cta, href: localizePath(href, lang) },
 }));
 
 // Dati strutturati per Google (schema.org): struttura ricettiva con contatti e fascia di prezzo
@@ -75,7 +77,7 @@ const structuredData = {
   <!-- Hero + titolo occupano esattamente lo schermo sotto TopBar (2.5rem) e Header (4rem / 4.5rem su lg) -->
   <div class="flex h-[calc(100svh-6.5rem)] min-h-130 flex-col lg:h-[calc(100svh-7rem)]">
     <HeroCarousel slides={slides} class="flex-1" />
-    <PageTitle class="py-6 md:py-8">{content.title}</PageTitle>
+    <PageTitle class="py-6 md:py-8">{t('home.title')}</PageTitle>
   </div>
   <Motto lang={lang} showButton />
   <TileDivider />

@@ -16,13 +16,29 @@ Components in `src/components/` follow atomic design. When markup repeats, extra
 - `molecules/` – small groups of atoms (ContactList, SocialLinks, LanguageSwitcher, IconList, MediaBlock, RoomCard, PriceCard, InfoCard, PlaceCard, PhotoGrid, DataTable, PolicyConsent, MapEmbed)
 - `organisms/` – page sections (TopBar, Header, MobileNav, Footer, HeroCarousel, ImageSlider, PageTitle, Motto, TileDivider, RoomsSection, RoomDetail, AmenitiesSection, MediaList, PlacesSection, CtaBand, GallerySection, MapSection, ProseSection, ContactForm, ContactCard)
 - `templates/` – page layouts (BaseLayout)
-- `pages/` – full page compositions taking `lang`; route files in `src/pages/` and `src/pages/en/` only render these
+- `pages/` – full page compositions taking `lang`; route files in `src/pages/[...lang]/` only render these, once for all languages (`getStaticPaths = langPaths`)
 
 Standalone links (menus, top bar, footer, contacts) use `NavLink` / the `pill-link` utility (soft pill hover, `aria-current` = selected); on green surfaces add `pill-light` to a container. Links inside running text keep daisyUI `link`.
 
 Shared client scripts live in `src/scripts/` (e.g. `lightbox.ts`: PhotoSwipe for any `[data-lightbox]` container); build-time helpers in `src/lib/` (e.g. `toLightboxImages`). Galleries load images with `import.meta.glob` + `imagesByPrefix` (`src/data/images.ts`), so adding a file with the right prefix adds the photo.
 
-UI strings live in `src/i18n/ui.ts`; structured content (contacts, rooms, amenities, rates…) in `src/data/*.ts` with `Record<Lang, string>` fields; long-form text (terms, privacy) as Markdown in the `legal` content collection (`src/content/legal/<lang>/<slug>.md`, Italian fallback). All of it will later move to DatoCMS.
+UI strings (all microcopy) live in one dictionary per language, `src/i18n/it.ts` (reference keys) and `en.ts`, with `{n}`-style placeholders filled by `t(key, { n })`; structured content (contacts, rooms, amenities, rates…) in `src/data/*.ts` with `Record<Lang, string>` fields; long-form text (terms, privacy) as Markdown in the `legal` content collection (`src/content/legal/<lang>/<slug>.md`, Italian fallback). All of it will later move to DatoCMS.
+
+Languages are listed once in `src/i18n/config.ts` (also used by `astro.config.mjs`); helpers (`useTranslations`, `localizePath`, `langPaths`) and the menu are in `src/i18n/ui.ts`. To add a language: entry in `config.ts` + a dictionary registered in `ui.ts` + the `Record<Lang, …>` fields still in `src/data/`.
+
+## DatoCMS (integration in progress)
+
+Free plan (300 records, 200 MB of files), one developer plus one non-technical external editor. Rules:
+
+1. Only content the editor will really change goes to DatoCMS: descriptions, opening hours, prices, gallery photos, terms and privacy policy. Microcopy (titles, labels, buttons, messages), contacts and SEO texts stay in the code.
+2. The editor menu mirrors the site pages, with Italian labels and a short hint on each field.
+3. Every piece of information is written once (e.g. check-in hours); the only exception is the free text of the terms.
+4. No technical choices for the editor: icons, slugs, links and layout stay in the code.
+5. Italian is required, other languages are optional and fall back to Italian. Do not assume there are only two languages.
+6. DatoCMS is read at build time only; missing required content must fail the build.
+7. Resize photos to 2400 px on the long side before uploading. Cover images stay in `src/assets` for now.
+
+Tokens go in `.env` (git-ignored): `DATOCMS_API_TOKEN` (read-only, used by the build) and `DATOCMS_CMA_TOKEN` (full access, only for import scripts, never in the build or client code).
 
 ## Hosting and forms
 

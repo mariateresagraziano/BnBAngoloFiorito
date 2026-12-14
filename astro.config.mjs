@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
+import { defaultLang, languages, langs } from './src/i18n/config.ts';
 
 // https://astro.build/config
 export default defineConfig({
@@ -12,13 +13,13 @@ export default defineConfig({
     icon(),
     // sitemap-index.xml con le versioni linguistiche collegate (hreflang); esclusa la 404
     sitemap({
-      i18n: { defaultLocale: 'it', locales: { it: 'it-IT', en: 'en-US' } },
+      i18n: { defaultLocale: defaultLang, locales: languages },
       filter: (page) => !page.includes('/404'),
     }),
   ],
   i18n: {
-    defaultLocale: 'it',
-    locales: ['it', 'en'],
+    defaultLocale: defaultLang,
+    locales: langs,
     routing: {
       prefixDefaultLocale: false,
     },

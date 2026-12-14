@@ -1,0 +1,8 @@
+---
+import Rates from '../../components/pages/Rates.astro';
+import { langPaths } from '../../i18n/ui';
+
+export const getStaticPaths = langPaths;
+---
+
+<Rates lang={Astro.props.lang} />

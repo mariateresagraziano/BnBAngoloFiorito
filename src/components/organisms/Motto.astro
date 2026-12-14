@@ -16,14 +16,10 @@ const t = useTranslations(lang);
 
 const content = {
   it: {
-    title: 'Un angolo verde',
     text: "Un angolo fiorito nel quale rilassarsi tra i profumi e i colori del Mediterraneo. Il posto ideale per una sosta a due passi da Roma, dal porto di Civitavecchia e dalla città etrusca di Tarquinia. Adatto a chi vuole combinare mare e città d'arte.",
-    alt: { lemonTree: 'Albero di limoni nel giardino', sea: 'Mare blu' },
   },
   en: {
-    title: 'A green corner',
     text: 'A Flowered Corner in which to relax among the colors and fragrances of the Mediterranean. We are ideally situated a short drive from the train station and port of Civitavecchia. Nearby Rome and Tarquinia are easily accessible for unforgettable day trips.',
-    alt: { lemonTree: 'Lemon tree in the garden', sea: 'Blue sea' },
   },
 }[lang];
 ---
@@ -34,14 +30,14 @@ const content = {
     <div class="absolute top-10 right-0 bottom-36 left-10 bg-accent"></div>
     <Image
       src={lemonTree}
-      alt={content.alt.lemonTree}
+      alt={t('motto.lemonTreeAlt')}
       widths={[400, 600, 900]}
       sizes="(min-width: 768px) 560px, 90vw"
       class="relative aspect-4/3 w-[90%] object-cover shadow-lg"
     />
     <Image
       src={sea}
-      alt={content.alt.sea}
+      alt={t('motto.seaAlt')}
       widths={[300, 500]}
       sizes="(min-width: 768px) 330px, 55vw"
       class="absolute right-0 bottom-0 aspect-4/3 w-[55%] object-cover shadow-lg"
@@ -49,7 +45,7 @@ const content = {
   </div>
 
   <div>
-    <h2 class="text-6xl md:text-7xl">{content.title}</h2>
+    <h2 class="text-6xl md:text-7xl">{t('motto.title')}</h2>
     <p class="mt-6 text-lg leading-relaxed">{content.text}</p>
     {showButton && <Button href={localizePath('/chi-siamo', lang)} class="mt-8">{t('cta.about')}</Button>}
   </div>
