@@ -1,13 +1,11 @@
+// Collezioni dei contenuti modificabili dall'editor (loader e schemi in src/collections/).
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { hoursLoader } from '@collections/loader';
+import { hoursSchema, legalSchema } from '@collections/schema';
 
-// Testi lunghi (regolamento, privacy): un file Markdown per lingua, es. it/regolamento.md
-const legal = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
-  schema: z.object({
-    title: z.string(),
-  }),
-});
-
-export const collections = { legal };
+export const collections = {
+  hours: defineCollection({ loader: hoursLoader, schema: hoursSchema }),
+  // Testi lunghi (regolamento, privacy): un file Markdown per lingua, es. it/regolamento.md
+  legal: defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/legal' }), schema: legalSchema }),
+};

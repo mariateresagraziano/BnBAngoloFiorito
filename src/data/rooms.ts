@@ -1,7 +1,8 @@
 // Camere. Candidate a diventare il modello "room" su DatoCMS.
 import type { ImageMetadata } from 'astro';
 import { langs, useTranslations, type Lang, type UiKey } from '../i18n/ui';
-import { formatTime, hours } from './hours';
+import { getSingleton } from '../lib/content';
+import { formatTime } from '../lib/format';
 import { imagesByPrefix } from './images';
 import africa from '../assets/images/home/stanza_africa.jpg';
 import oxford from '../assets/images/home/stanza_oxford.jpg';
@@ -31,6 +32,9 @@ const bathroom: IconItem = {
   icon: 'fa6-solid:bath',
   text: { it: 'Bagno in camera: tutti i comfort inclusi', en: 'Private bathroom: all comfort included' },
 };
+
+const hours = await getSingleton('hours');
+
 /** Frase del dizionario con gli orari di DatoCMS, in tutte le lingue */
 const withHours = (key: UiKey, times: Record<string, string>) =>
   Object.fromEntries(

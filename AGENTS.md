@@ -40,7 +40,15 @@ Free plan (300 records, 200 MB of files), one developer plus one non-technical e
 
 8. Work on the primary environment only (`main`), no sandbox environments.
 
-Code: `datoQuery` in `src/lib/datocms.ts` runs the GraphQL queries (any error stops the build); each `src/data/*.ts` file queries its own content and exports it to the components. Models and first contents are created by one-off scripts in `scripts/datocms/` (API keys must be singular). In dev, restart the server to see changes made on DatoCMS.
+Where content lives: collections for what the editor changes, `src/data/` for what only the developer changes, `src/i18n/` for microcopy. Each DatoCMS content is an Astro content collection listed in `src/content.config.ts`:
+
+- `src/graphql/query/*.ts` – one query file per content, typed by `gql.tada`. After changing a model run `npm run dato:schema` to regenerate `schema.graphql` and `graphql-env.d.ts` (never edit them by hand).
+- `src/collections/loader.ts` – loaders; missing content throws, never return an empty list silently. Single records (e.g. "Orari") use `singleton` and are read with `getSingleton` (`src/lib/content.ts`).
+- `src/collections/schema.ts` – real Zod schemas (no `z.custom`), so invalid data stops the build.
+- `src/lib/datocms.ts` – `datoQuery`, the only access to DatoCMS (read-only token).
+- `scripts/datocms/` – one-off scripts that create models and first contents (API keys must be singular).
+
+In dev, press `s` + Enter in the terminal (or restart the server) to reload the contents. Import aliases: `@collections`, `@graphql`, `@i18n`, `@lib`.
 
 Tokens go in `.env` (git-ignored): `DATOCMS_API_TOKEN` (read-only, used by the build) and `DATOCMS_CMA_TOKEN` (full access, only for import scripts, never in the build or client code).
 
