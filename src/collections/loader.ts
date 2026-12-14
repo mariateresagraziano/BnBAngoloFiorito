@@ -3,8 +3,10 @@
 import { AboutQuery } from '@graphql/query/about';
 import { HoursQuery } from '@graphql/query/hours';
 import { LegalQuery } from '@graphql/query/legal';
+import { LocationPageQuery } from '@graphql/query/location';
 import { MinimumStaysQuery, RatePeriodsQuery, RatesPageQuery } from '@graphql/query/rates';
 import { RoomsPageQuery, RoomsQuery } from '@graphql/query/rooms';
+import { ServicesPageQuery } from '@graphql/query/services';
 import { defaultLang, langs } from '@i18n/config';
 import { datoQuery } from '@lib/datocms';
 
@@ -60,4 +62,14 @@ export const minimumStaysLoader = async () => (await datoQuery(MinimumStaysQuery
 export const ratesPageLoader = async () => {
   const { ratePage } = await datoQuery(RatesPageQuery);
   return singleton('Tariffe: condizioni', ratePage);
+};
+
+export const servicesPageLoader = async () => {
+  const { servicePage } = await datoQuery(ServicesPageQuery);
+  return singleton('Servizi', servicePage);
+};
+
+export const locationPageLoader = async () => {
+  const { locationPage } = await datoQuery(LocationPageQuery);
+  return singleton('Nei dintorni', locationPage);
 };

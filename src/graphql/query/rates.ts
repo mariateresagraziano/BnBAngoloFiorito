@@ -1,62 +1,65 @@
+import { LocalizedTextFragment } from '@graphql/fragment/localizedText';
 import { graphql } from '@graphql/graphql';
 
-export const RatePeriodsQuery = graphql(`
-  query RatePeriodsQuery {
-    allRatePeriods(first: 100) {
-      id
-      position
-      period: _allPeriodLocales {
-        locale
-        value
+export const RatePeriodsQuery = graphql(
+  `
+    query RatePeriodsQuery {
+      allRatePeriods(first: 100) {
+        id
+        position
+        period: _allPeriodLocales {
+          ...LocalizedTextFragment
+        }
+        oxfordOne
+        oxfordTwo
+        africaTwo
+        africaThree
       }
-      oxfordOne
-      oxfordTwo
-      africaTwo
-      africaThree
     }
-  }
-`);
+  `,
+  [LocalizedTextFragment],
+);
 
-export const MinimumStaysQuery = graphql(`
-  query MinimumStaysQuery {
-    allMinimumStays(first: 100) {
-      id
-      position
-      period: _allPeriodLocales {
-        locale
-        value
+export const MinimumStaysQuery = graphql(
+  `
+    query MinimumStaysQuery {
+      allMinimumStays(first: 100) {
+        id
+        position
+        period: _allPeriodLocales {
+          ...LocalizedTextFragment
+        }
+        nights
       }
-      nights
     }
-  }
-`);
+  `,
+  [LocalizedTextFragment],
+);
 
-export const RatesPageQuery = graphql(`
-  query RatesPageQuery {
-    ratePage {
-      updatedOn
-      italianBreakfast
-      continentalBreakfast
-      minimumStayText: _allMinimumStayTextLocales {
-        locale
-        value
-      }
-      taxText: _allTaxTextLocales {
-        locale
-        value
-      }
-      depositText: _allDepositTextLocales {
-        locale
-        value
-      }
-      hoursText: _allHoursTextLocales {
-        locale
-        value
-      }
-      cancellationText: _allCancellationTextLocales {
-        locale
-        value
+export const RatesPageQuery = graphql(
+  `
+    query RatesPageQuery {
+      ratePage {
+        updatedOn
+        italianBreakfast
+        continentalBreakfast
+        minimumStayText: _allMinimumStayTextLocales {
+          ...LocalizedTextFragment
+        }
+        taxText: _allTaxTextLocales {
+          ...LocalizedTextFragment
+        }
+        depositText: _allDepositTextLocales {
+          ...LocalizedTextFragment
+        }
+        hoursText: _allHoursTextLocales {
+          ...LocalizedTextFragment
+        }
+        cancellationText: _allCancellationTextLocales {
+          ...LocalizedTextFragment
+        }
       }
     }
-  }
-`);
+  `,
+  [LocalizedTextFragment],
+);

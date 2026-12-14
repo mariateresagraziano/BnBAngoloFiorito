@@ -1,3 +1,4 @@
+import { LocalizedTextFragment } from '@graphql/fragment/localizedText';
 import { PhotoFragment } from '@graphql/fragment/photo';
 import { graphql } from '@graphql/graphql';
 
@@ -6,12 +7,10 @@ export const AboutQuery = graphql(
     query AboutQuery {
       aboutPage {
         galleryIntro: _allGalleryIntroLocales {
-          locale
-          value
+          ...LocalizedTextFragment
         }
         whereText: _allWhereTextLocales {
-          locale
-          value
+          ...LocalizedTextFragment
         }
         gardenPhotos {
           ...PhotoFragment
@@ -28,5 +27,5 @@ export const AboutQuery = graphql(
       }
     }
   `,
-  [PhotoFragment],
+  [LocalizedTextFragment, PhotoFragment],
 );

@@ -1,16 +1,19 @@
+import { LocalizedTextFragment } from '@graphql/fragment/localizedText';
 import { PhotoFragment } from '@graphql/fragment/photo';
 import { graphql } from '@graphql/graphql';
 
-export const RoomsPageQuery = graphql(`
-  query RoomsPageQuery {
-    roomPage {
-      intro: _allIntroLocales {
-        locale
-        value
+export const RoomsPageQuery = graphql(
+  `
+    query RoomsPageQuery {
+      roomPage {
+        intro: _allIntroLocales {
+          ...LocalizedTextFragment
+        }
       }
     }
-  }
-`);
+  `,
+  [LocalizedTextFragment],
+);
 
 export const RoomsQuery = graphql(
   `
@@ -18,16 +21,13 @@ export const RoomsQuery = graphql(
       allRooms {
         name
         description: _allDescriptionLocales {
-          locale
-          value
+          ...LocalizedTextFragment
         }
         guests: _allGuestsLocales {
-          locale
-          value
+          ...LocalizedTextFragment
         }
         beds: _allBedsLocales {
-          locale
-          value
+          ...LocalizedTextFragment
         }
         photos {
           ...PhotoFragment
@@ -35,5 +35,5 @@ export const RoomsQuery = graphql(
       }
     }
   `,
-  [PhotoFragment],
+  [LocalizedTextFragment, PhotoFragment],
 );

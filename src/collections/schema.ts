@@ -77,6 +77,32 @@ export const ratesPageSchema = z.object({
   cancellationText: localizedText,
 });
 
+export const servicesPageSchema = z.object({
+  amenityBreakfast: localizedText,
+  amenityParking: localizedText,
+  amenityLuggage: localizedText,
+  amenityPets: localizedText,
+  amenityShuttle: localizedText,
+  amenityCleaning: localizedText,
+  amenityWifi: localizedText,
+  amenityTv: localizedText,
+  amenityBathroom: localizedText,
+  spaceVeranda: localizedText,
+  spaceParking: localizedText,
+  spaceHospitality: localizedText,
+  spaceShuttle: localizedText,
+  spaceGarden: localizedText,
+});
+
+export const locationPageSchema = z.object({
+  placeBeaches: localizedText,
+  placeRestaurants: localizedText,
+  placeCastle: localizedText,
+  placeRome: localizedText,
+  placeThermalBaths: localizedText,
+  placeNecropolis: localizedText,
+});
+
 export const hoursSchema = z.object({
   checkInFrom: time,
   checkInTo: time,
