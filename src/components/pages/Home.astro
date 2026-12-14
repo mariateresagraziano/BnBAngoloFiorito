@@ -1,6 +1,7 @@
 ---
 // Testi dalla scheda "Home" di DatoCMS.
 import { getSingleton } from '@lib/content';
+import { bedAndBreakfast } from '@lib/structuredData';
 import BaseLayout from '../templates/BaseLayout.astro';
 import HeroCarousel from '../organisms/HeroCarousel.astro';
 import PageTitle from '../organisms/PageTitle.astro';
@@ -12,9 +13,7 @@ import introBnb from '../../assets/images/home/intro_bnb.jpg';
 import introCamere from '../../assets/images/home/intro_camere.jpg';
 import introLocation from '../../assets/images/home/intro_location.jpg';
 import { localizePath, useTranslations, type Lang } from '../../i18n/ui';
-import { seo, siteName } from '../../data/seo';
-import { site } from '../../data/site';
-import { pricesOf, roomRates } from '../../data/rates';
+import { seo } from '../../data/seo';
 
 interface Props {
   lang: Lang;
@@ -36,27 +35,11 @@ const slides = [
   cta: { label: cta, href: localizePath(href, lang) },
 }));
 
-// Dati strutturati per Google (schema.org): struttura ricettiva con contatti e fascia di prezzo
-const prices = roomRates.flatMap((rates) => pricesOf(rates.columns));
-const [street, city] = site.address.split(',').map((part) => part.trim());
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'BedAndBreakfast',
-  name: siteName,
-  url: new URL(localizePath('/', lang), Astro.site).href,
-  description: seo.home.description[lang],
-  telephone: site.phone.replaceAll(' ', ''),
-  email: site.email,
-  address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressCountry: 'IT' },
-  priceRange: `€${Math.min(...prices)}–€${Math.max(...prices)}`,
-  numberOfRooms: roomRates.length,
-  hasMap: site.mapsUrl,
-  sameAs: Object.values(site.social),
-};
+const structuredData = await bedAndBreakfast(lang, Astro.site!);
 ---
 
 <BaseLayout title={seo.home.title[lang]} description={seo.home.description[lang]}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')} />
   <!-- Hero + titolo occupano esattamente lo schermo sotto TopBar (2.5rem) e Header (4rem / 4.5rem su lg) -->
   <div class="flex h-[calc(100svh-6.5rem)] min-h-130 flex-col lg:h-[calc(100svh-7rem)]">
     <HeroCarousel slides={slides} class="flex-1" />

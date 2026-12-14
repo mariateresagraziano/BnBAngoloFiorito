@@ -31,9 +31,11 @@ const whatsappHref = `${site.social.whatsapp}?text=${encodeURIComponent(t('whats
           {t('whatsapp.cta')}
         </Button>
       </div>
+      <p class="mb-2 text-lg font-bold text-secondary">{t('booking.direct')}</p>
       <p class="mb-4 text-lg leading-relaxed">{t('booking.intro')}</p>
       <ContactForm lang={lang} type="prenotazione" />
     </div>
-    <ContactCard />
+    <!-- Senza Booking e Airbnb: qui si prenota direttamente -->
+    <ContactCard networks={['facebook', 'tripadvisor', 'whatsapp']} />
   </section>
 </BaseLayout>
