@@ -1,5 +1,6 @@
 // Loader delle collezioni: leggono i contenuti da DatoCMS (query in src/graphql/query/).
 // Un contenuto mancante è un errore e ferma la build.
+import { AboutQuery } from '@graphql/query/about';
 import { HoursQuery } from '@graphql/query/hours';
 import { LegalQuery } from '@graphql/query/legal';
 import { defaultLang, langs } from '@i18n/config';
@@ -10,6 +11,11 @@ function singleton<T extends object>(label: string, record: T | null) {
   if (!record) throw new Error(`DatoCMS: la scheda "${label}" è vuota o non pubblicata`);
   return [{ ...record, id: 'singleton' }];
 }
+
+export const aboutLoader = async () => {
+  const { aboutPage } = await datoQuery(AboutQuery);
+  return singleton('Chi siamo', aboutPage);
+};
 
 export const hoursLoader = async () => {
   const { openingHour } = await datoQuery(HoursQuery);

@@ -5,6 +5,24 @@ import { isDocument, type Document } from 'datocms-structured-text-utils';
 /** Orario nel formato "15:00" */
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
+/** Galleria di foto, con le dimensioni riportate al massimo chiesto a DatoCMS (2400 px) */
+const photos = z
+  .array(z.object({ url: z.url(), width: z.number().positive(), height: z.number().positive() }))
+  .min(1)
+  .transform((list) =>
+    list.map(({ url, width, height }) => {
+      const scale = Math.min(1, 2400 / Math.max(width, height));
+      return { url, width: Math.round(width * scale), height: Math.round(height * scale) };
+    }),
+  );
+
+export const aboutSchema = z.object({
+  gardenPhotos: photos,
+  bnbPhotos: photos,
+  cityPhotos: photos,
+  venuePhotos: photos,
+});
+
 export const hoursSchema = z.object({
   checkInFrom: time,
   checkInTo: time,

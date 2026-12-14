@@ -1,3 +1,30 @@
+"""Record of type Chi siamo (about_page)"""
+type AboutPageRecord implements RecordInterface {
+  _createdAt: DateTime!
+
+  """Editing URL"""
+  _editingUrl: String
+  _firstPublishedAt: DateTime!
+  _isValid: BooleanType!
+  _modelApiKey: String!
+  _publicationScheduledAt: DateTime
+  _publishedAt: DateTime!
+
+  """Generates SEO and Social card meta tags to be used in your frontend"""
+  _seoMetaTags(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+  ): [Tag!]!
+  _status: ItemStatus!
+  _unpublishingScheduledAt: DateTime
+  _updatedAt: DateTime!
+  bnbPhotos: [FileField!]!
+  cityPhotos: [FileField!]!
+  gardenPhotos: [FileField!]!
+  id: ItemId!
+  venuePhotos: [FileField!]!
+}
+
 """Represents `true` or `false` values."""
 scalar BooleanType
 
@@ -2453,6 +2480,17 @@ type Query {
     """
     fallbackLocales: [SiteLocale!]
   ): Site!
+
+  """Returns the single instance record"""
+  aboutPage(
+    """The locale to use to fetch the field's content"""
+    locale: SiteLocale
+
+    """
+    If you want to fallback to a default translation when a translation has not been found
+    """
+    fallbackLocales: [SiteLocale!]
+  ): AboutPageRecord
 
   """Returns a collection of assets"""
   allUploads(

@@ -1,7 +1,7 @@
 ---
 // Carosello di foto (Swiper); cliccando una foto si apre la galleria a schermo intero (PhotoSwipe).
 import { Image } from 'astro:assets';
-import { toLightboxImages } from '../../lib/lightbox';
+import { toLightboxImages, type Photo } from '../../lib/lightbox';
 // CSS nel frontmatter: finisce nell'<head>, così il layout è corretto prima che parta lo script
 import 'swiper/css';
 import 'swiper/css/effect-fade';
@@ -9,7 +9,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
 interface Props {
-  images: ImageMetadata[];
+  images: Photo[];
   alt: string;
   class?: string;
 }
@@ -30,7 +30,7 @@ const slides = await toLightboxImages(images);
           target="_blank"
         >
           <Image
-            src={slide.image}
+            {...slide.image}
             alt={`${alt} – ${i + 1}`}
             widths={[480, 800, 1200]}
             sizes="(min-width: 1024px) 50vw, 100vw"

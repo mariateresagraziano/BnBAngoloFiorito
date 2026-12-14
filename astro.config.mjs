@@ -17,6 +17,8 @@ export default defineConfig({
       filter: (page) => !page.includes('/404'),
     }),
   ],
+  // Foto di DatoCMS: scaricate e ottimizzate durante la build
+  image: { domains: ['www.datocms-assets.com'] },
   i18n: {
     defaultLocale: defaultLang,
     locales: langs,

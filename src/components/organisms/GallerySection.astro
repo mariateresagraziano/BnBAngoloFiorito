@@ -3,7 +3,7 @@
 // Ogni griglia ha la sua galleria a schermo intero. Un'ancora #<slug> nell'URL apre quella scheda.
 import SectionHeading from '../atoms/SectionHeading.astro';
 import PhotoGrid from '../molecules/PhotoGrid.astro';
-import { galleries } from '../../data/gallery';
+import { getSingleton } from '@lib/content';
 import { useTranslations, type Lang } from '../../i18n/ui';
 
 interface Props {
@@ -13,7 +13,13 @@ interface Props {
 
 const { lang, intro } = Astro.props;
 const t = useTranslations(lang);
-const label = (g: (typeof galleries)[number]) => g.title?.[lang] ?? t('section.gallery');
+const about = await getSingleton('about');
+const galleries = [
+  { slug: 'giardino', title: t('gallery.garden'), images: about.gardenPhotos },
+  { slug: 'bnb', title: t('gallery.bnb'), images: about.bnbPhotos },
+  { slug: 'citta', title: t('gallery.city'), images: about.cityPhotos },
+  { slug: 'locali', title: t('gallery.venues'), images: about.venuePhotos },
+];
 ---
 
 <section class="gallery-tabs bg-base-200 py-16">
@@ -33,7 +39,7 @@ const label = (g: (typeof galleries)[number]) => g.title?.[lang] ?? t('section.g
             tabindex={i === 0 ? 0 : -1}
             class="pill-link cursor-pointer font-bold tracking-wider uppercase"
           >
-            {label(gallery)}
+            {gallery.title}
           </button>
         ))
       }
@@ -48,7 +54,7 @@ const label = (g: (typeof galleries)[number]) => g.title?.[lang] ?? t('section.g
           hidden={i > 0}
           class="mt-8 scroll-mt-24"
         >
-          <PhotoGrid images={gallery.images} alt={label(gallery)} />
+          <PhotoGrid images={gallery.images} alt={gallery.title} />
         </div>
       ))
     }
